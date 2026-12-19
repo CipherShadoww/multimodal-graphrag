@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/index/
+data/uploads/
+.pytest_cache/
+
+# local run logs
+logs/

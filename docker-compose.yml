@@ -1,0 +1,29 @@
+# Local infrastructure: Neo4j (Enterprise, evaluation licence -> real RBAC / read-only roles) + Redis.
+# Start: docker compose up -d      Stop: docker compose down      Wipe data: docker compose down -v
+services:
+  neo4j:
+    image: neo4j:5.26-enterprise
+    container_name: mmrag-neo4j
+    ports: ["7474:7474", "7687:7687"]
+    environment:
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "eval"          # Enterprise eval licence (local dev only)
+      NEO4J_AUTH: "neo4j/${NEO4J_ADMIN_PASSWORD:-change-me-admin}"
+      NEO4J_server_memory_heap_max__size: "512m"
+      NEO4J_server_memory_pagecache_size: "256m"
+      NEO4J_db_transaction_timeout: "10s"             # server-side backstop for runaway queries (guard layer 6)
+      NEO4J_dbms_security_procedures_unrestricted: ""  # no unrestricted procedures
+    volumes: ["neo4j_data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 >/dev/null || exit 1"]
+      interval: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    container_name: mmrag-redis
+    ports: ["6379:6379"]
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru",
+              "--appendonly", "yes"]                  # cache + job status survive restarts
+    volumes: ["redis_data:/data"]
+volumes:
+  neo4j_data:
+  redis_data:

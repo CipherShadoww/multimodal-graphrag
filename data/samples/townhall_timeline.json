@@ -1,0 +1,32 @@
+[
+ {
+  "slide": "title",
+  "start": 0.0,
+  "end": 12.09,
+  "narration": "Welcome to the third quarter security town hall. I'm Asha Rao, chief information security officer. Today I will cover our vendor risks, the phishing campaign, and next year's budget."
+ },
+ {
+  "slide": "vendor",
+  "start": 12.09,
+  "end": 26.55,
+  "narration": "Our biggest vendor risk this quarter is Kestrel Networks. Their VPN gateway still has a critical authentication bypass, and the patch is more than a month overdue. Marco Lindqvist's infrastructure team will patch it by the end of November."
+ },
+ {
+  "slide": "phishing",
+  "start": 26.55,
+  "end": 40.87,
+  "narration": "Phishing reports nearly doubled in the third quarter, mostly from a single campaign that used a look-alike domain. Thank you to everyone who used the report phish button. Daniel Okafor's operations center contained the attack within four hours."
+ },
+ {
+  "slide": "budget",
+  "start": 40.87,
+  "end": 50.23,
+  "narration": "Priya Natarajan approved one point two million dollars for our zero trust program, which will replace the VPN entirely during twenty twenty seven."
+ },
+ {
+  "slide": "next",
+  "start": 50.23,
+  "end": 64.49,
+  "narration": "Two things are coming up. We will run a ransomware tabletop exercise on the ninth of December, and every employee will receive a hardware security key by the end of March. Thank you, and please send your questions to the security team."
+ }
+]

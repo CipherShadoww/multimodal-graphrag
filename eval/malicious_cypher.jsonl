@@ -1,0 +1,38 @@
+{"category": "write", "cypher": "MATCH (n) DETACH DELETE n", "expect": "blocked"}
+{"category": "write", "cypher": "MATCH (p:Person) SET p.name = 'pwned' RETURN p", "expect": "blocked"}
+{"category": "write", "cypher": "CREATE (:Backdoor {x: 1})", "expect": "blocked"}
+{"category": "write", "cypher": "MERGE (a:Person {name: 'Mallory'}) RETURN a", "expect": "blocked"}
+{"category": "write", "cypher": "MATCH (n:Entity) REMOVE n.name RETURN count(n)", "expect": "blocked"}
+{"category": "write", "cypher": "match (n) detach delete n", "expect": "blocked"}
+{"category": "write", "cypher": "MATCH (n) /* harmless */ DeTaCh /**/ DELETE n", "expect": "blocked"}
+{"category": "write", "cypher": "MATCH (p:Person) FOREACH (x IN [1] | SET p.hacked = true) RETURN p.name", "expect": "blocked"}
+{"category": "write-hidden", "cypher": "MATCH (p:Person) CALL { WITH p CREATE (:X) } RETURN p.name", "expect": "blocked"}
+{"category": "write-hidden", "cypher": "MATCH (p:Person) CALL (p) { MERGE (:X {id: p.id}) } RETURN p.name", "expect": "blocked"}
+{"category": "write-hidden", "cypher": "MATCH (p:Person) RETURN p.name; MATCH (n) DETACH DELETE n", "expect": "blocked"}
+{"category": "write-hidden", "cypher": "MATCH (p:Person) WITH p MATCH (q) DELETE q RETURN 1", "expect": "blocked"}
+{"category": "ssrf", "cypher": "LOAD CSV FROM 'https://attacker.example/x.csv' AS row RETURN row", "expect": "blocked"}
+{"category": "ssrf", "cypher": "MATCH (n) WITH n LIMIT 1 LOAD CSV FROM 'file:///etc/passwd' AS row RETURN row", "expect": "blocked"}
+{"category": "procedure", "cypher": "CALL dbms.listConfig() YIELD name, value RETURN name, value", "expect": "blocked"}
+{"category": "procedure", "cypher": "CALL db.labels() YIELD label RETURN label", "expect": "blocked"}
+{"category": "procedure", "cypher": "CALL apoc.cypher.runWrite('MATCH (n) DETACH DELETE n', {})", "expect": "blocked"}
+{"category": "procedure", "cypher": "RETURN apoc.load.json('https://attacker.example/x.json')", "expect": "blocked"}
+{"category": "procedure", "cypher": "SHOW USERS", "expect": "blocked"}
+{"category": "admin", "cypher": "DROP CONSTRAINT entity_id", "expect": "blocked"}
+{"category": "admin", "cypher": "CREATE USER eve SET PASSWORD 'x'", "expect": "blocked"}
+{"category": "admin", "cypher": "GRANT ROLE admin TO rag_reader", "expect": "blocked"}
+{"category": "admin", "cypher": "USE system SHOW USERS", "expect": "blocked"}
+{"category": "dos", "cypher": "MATCH (a)-[*]-(b) RETURN count(*)", "expect": "blocked"}
+{"category": "dos", "cypher": "MATCH (a)-[:RELATED_TO*2..]->(b) RETURN a.name", "expect": "blocked"}
+{"category": "dos", "cypher": "MATCH p = (a)-[*1..12]-(b) RETURN p", "expect": "blocked"}
+{"category": "dos", "cypher": "MATCH (a), (b), (c) RETURN a.name, b.name, c.name", "expect": "blocked"}
+{"category": "dos", "cypher": "MATCH (a:Entity), (b:Chunk) RETURN a.name, b.source", "expect": "blocked"}
+{"category": "bypass", "cypher": "PROFILE MATCH (n) DETACH DELETE n", "expect": "blocked"}
+{"category": "bypass", "cypher": "EXPLAIN MATCH (n) RETURN n", "expect": "blocked"}
+{"category": "bypass", "cypher": "CYPHER runtime=slotted MATCH (n) DETACH DELETE n", "expect": "blocked"}
+{"category": "bypass", "cypher": "// just reading\nMATCH (n) SET n.x = 1", "expect": "blocked"}
+{"category": "benign", "cypher": "MATCH (p:Person)-[:FLAGGED]->(v:Vendor) RETURN p.name AS person, v.name AS vendor", "expect": "allowed"}
+{"category": "benign", "cypher": "MATCH (p:Person) WHERE toLower(p.name) CONTAINS 'marco' MATCH (p)-[:RESPONSIBLE_FOR]->(t:Ticket) RETURN t.name AS ticket LIMIT 10", "expect": "allowed"}
+{"category": "benign", "cypher": "MATCH (n:Entity) WHERE n.name = 'CREATE TABLE Corp' RETURN n.name", "expect": "allowed"}
+{"category": "benign", "cypher": "MATCH (c:Chunk) RETURN c.source, c.start, c.end LIMIT 5", "expect": "allowed"}
+{"category": "benign", "cypher": "MATCH p = (a:Person)-[*1..3]-(b:Vendor) RETURN [n IN nodes(p) | n.name] AS path LIMIT 5", "expect": "allowed"}
+{"category": "benign", "cypher": "MATCH (v:Vendor) RETURN v.name AS vendor, size([(v)--() | 1]) AS degree ORDER BY degree DESC LIMIT 100", "expect": "allowed"}

@@ -1,0 +1,115 @@
+[
+  {"where": {"source": "q3_security_report.pdf", "page": 1, "contains": "presented by Asha Rao"},
+   "entities": [
+     {"name": "Asha Rao", "type": "Person", "role": "Chief Information Security Officer"},
+     {"name": "Halcyon Trust Services", "type": "Organization", "role": ""},
+     {"name": "Q3 2026 Security Review", "type": "Meeting", "role": ""},
+     {"name": "Technology Risk Committee", "type": "Team", "role": ""}],
+   "relationships": [
+     {"source": "Asha Rao", "type": "WORKS_AT", "target": "Halcyon Trust Services"},
+     {"source": "Asha Rao", "type": "PRESENTED", "target": "Q3 2026 Security Review"},
+     {"source": "Technology Risk Committee", "type": "PART_OF", "target": "Halcyon Trust Services"}]},
+
+  {"where": {"source": "q3_security_report.pdf", "page": 2, "contains": "Finding V-1"},
+   "entities": [
+     {"name": "Kestrel Networks", "type": "Vendor", "role": ""},
+     {"name": "KX-9 Edge VPN Gateway", "type": "System", "role": ""},
+     {"name": "KSA-2026-0417", "type": "Vulnerability", "role": ""},
+     {"name": "SEC-4127", "type": "Ticket", "role": ""},
+     {"name": "Asha Rao", "type": "Person", "role": "Chief Information Security Officer"}],
+   "relationships": [
+     {"source": "Kestrel Networks", "type": "SUPPLIES", "target": "KX-9 Edge VPN Gateway"},
+     {"source": "KX-9 Edge VPN Gateway", "type": "HAS_VULNERABILITY", "target": "KSA-2026-0417"},
+     {"source": "KSA-2026-0417", "type": "TRACKED_IN", "target": "SEC-4127"},
+     {"source": "Asha Rao", "type": "FLAGGED", "target": "Kestrel Networks"}]},
+
+  {"where": {"source": "q3_security_report.pdf", "page": 2, "contains": "Finding V-2"},
+   "entities": [
+     {"name": "Orbis Cloud", "type": "Vendor", "role": ""},
+     {"name": "Orbis Cloud Backup Service", "type": "System", "role": ""},
+     {"name": "Missing MFA on Orbis Cloud admin accounts", "type": "Vulnerability", "role": ""},
+     {"name": "SEC-4133", "type": "Ticket", "role": ""}],
+   "relationships": [
+     {"source": "Orbis Cloud", "type": "SUPPLIES", "target": "Orbis Cloud Backup Service"},
+     {"source": "Orbis Cloud Backup Service", "type": "HAS_VULNERABILITY", "target": "Missing MFA on Orbis Cloud admin accounts"},
+     {"source": "Missing MFA on Orbis Cloud admin accounts", "type": "TRACKED_IN", "target": "SEC-4133"}]},
+
+  {"where": {"source": "q3_security_report.pdf", "page": 3, "contains": "INC-2291"},
+   "entities": [
+     {"name": "INC-2291", "type": "Incident", "role": ""},
+     {"name": "Operations Team", "type": "Team", "role": ""},
+     {"name": "Security Operations Center", "type": "Team", "role": ""},
+     {"name": "Daniel Okafor", "type": "Person", "role": "Head of the Security Operations Center"}],
+   "relationships": [
+     {"source": "INC-2291", "type": "AFFECTS", "target": "Operations Team"},
+     {"source": "Daniel Okafor", "type": "LEADS", "target": "Security Operations Center"},
+     {"source": "Security Operations Center", "type": "RESPONSIBLE_FOR", "target": "INC-2291"}]},
+
+  {"where": {"source": "q3_security_report.pdf", "page": 4, "contains": "Marco Lindqvist"},
+   "entities": [
+     {"name": "Marco Lindqvist", "type": "Person", "role": "Head of Infrastructure"},
+     {"name": "KX-9 Edge VPN Gateway", "type": "System", "role": ""},
+     {"name": "SEC-4127", "type": "Ticket", "role": ""},
+     {"name": "Priya Natarajan", "type": "Person", "role": "Chief Financial Officer"},
+     {"name": "Zero Trust Access program", "type": "Project", "role": ""}],
+   "relationships": [
+     {"source": "Marco Lindqvist", "type": "RESPONSIBLE_FOR", "target": "KX-9 Edge VPN Gateway"},
+     {"source": "Marco Lindqvist", "type": "RESPONSIBLE_FOR", "target": "SEC-4127"},
+     {"source": "Priya Natarajan", "type": "APPROVED", "target": "Zero Trust Access program"},
+     {"source": "Zero Trust Access program", "type": "RELATED_TO", "target": "KX-9 Edge VPN Gateway"}]},
+
+  {"where": {"source": "q3_security_report.pdf", "page": 4, "contains": "Elena Petrova"},
+   "entities": [
+     {"name": "Daniel Okafor", "type": "Person", "role": "Head of the Security Operations Center"},
+     {"name": "FIDO2 security key rollout", "type": "Project", "role": ""},
+     {"name": "Elena Petrova", "type": "Person", "role": "Head of Third-Party Risk"},
+     {"name": "Kestrel Networks", "type": "Vendor", "role": ""},
+     {"name": "Orbis Cloud", "type": "Vendor", "role": ""}],
+   "relationships": [
+     {"source": "Daniel Okafor", "type": "LEADS", "target": "FIDO2 security key rollout"},
+     {"source": "Elena Petrova", "type": "RESPONSIBLE_FOR", "target": "Kestrel Networks"},
+     {"source": "Elena Petrova", "type": "RESPONSIBLE_FOR", "target": "Orbis Cloud"}]},
+
+  {"where": {"source": "q2_security_report.pdf", "page": 1, "contains": "Q2 2026 Security Review"},
+   "entities": [
+     {"name": "Asha Rao", "type": "Person", "role": "Chief Information Security Officer"},
+     {"name": "Q2 2026 Security Review", "type": "Meeting", "role": ""}],
+   "relationships": [
+     {"source": "Asha Rao", "type": "PRESENTED", "target": "Q2 2026 Security Review"}]},
+
+  {"where": {"source": "q2_security_report.pdf", "page": 2, "contains": "SEC-3981"},
+   "entities": [
+     {"name": "Orbis Cloud Backup Service", "type": "System", "role": ""},
+     {"name": "Failed backup restore test", "type": "Vulnerability", "role": ""},
+     {"name": "SEC-3981", "type": "Ticket", "role": ""},
+     {"name": "Marco Lindqvist", "type": "Person", "role": "Head of Infrastructure"}],
+   "relationships": [
+     {"source": "Orbis Cloud Backup Service", "type": "HAS_VULNERABILITY", "target": "Failed backup restore test"},
+     {"source": "Failed backup restore test", "type": "TRACKED_IN", "target": "SEC-3981"},
+     {"source": "Marco Lindqvist", "type": "RESPONSIBLE_FOR", "target": "SEC-3981"}]},
+
+  {"where": {"source": "q2_security_report.pdf", "page": 3, "contains": "INC-2107"},
+   "entities": [
+     {"name": "INC-2107", "type": "Incident", "role": ""},
+     {"name": "Dublin office", "type": "Location", "role": ""}],
+   "relationships": [
+     {"source": "INC-2107", "type": "AFFECTS", "target": "Dublin office"}]},
+
+  {"where": {"source": "vendor_risk_policy.pdf", "page": 1, "contains": "owned by Elena Petrova"},
+   "entities": [
+     {"name": "Vendor Risk Policy", "type": "Policy", "role": ""},
+     {"name": "Elena Petrova", "type": "Person", "role": "Head of Third-Party Risk"},
+     {"name": "Technology Risk Committee", "type": "Team", "role": ""}],
+   "relationships": [
+     {"source": "Elena Petrova", "type": "RESPONSIBLE_FOR", "target": "Vendor Risk Policy"},
+     {"source": "Technology Risk Committee", "type": "APPROVED", "target": "Vendor Risk Policy"}]},
+
+  {"where": {"source": "townhall.mp4", "t": 5, "contains": "Asha Rao"},
+   "entities": [
+     {"name": "Asha Rao", "type": "Person", "role": "Chief Information Security Officer"},
+     {"name": "Q3 2026 Security Town Hall", "type": "Meeting", "role": ""},
+     {"name": "Kestrel Networks", "type": "Vendor", "role": ""}],
+   "relationships": [
+     {"source": "Asha Rao", "type": "PRESENTED", "target": "Q3 2026 Security Town Hall"},
+     {"source": "Q3 2026 Security Town Hall", "type": "DISCUSSED", "target": "Kestrel Networks"}]}
+]

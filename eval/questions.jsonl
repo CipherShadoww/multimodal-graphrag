@@ -1,0 +1,41 @@
+{"id": "q01", "type": "exact", "question": "What is ticket SEC-4127 about?", "relevant": [{"source": "q3_security_report.pdf", "page": 2}, {"source": "q3_security_report.pdf", "page": 4}], "expected": ["KSA-2026-0417"]}
+{"id": "q02", "type": "exact", "question": "What does advisory KSA-2026-0417 describe?", "relevant": [{"source": "q3_security_report.pdf", "page": 2}], "expected": ["authentication bypass"]}
+{"id": "q03", "type": "exact", "question": "What is tracked in SEC-3981?", "relevant": [{"source": "q2_security_report.pdf", "page": 2}], "expected": ["restore"]}
+{"id": "q04", "type": "exact", "question": "What happened in incident INC-2107?", "relevant": [{"source": "q2_security_report.pdf", "page": 3}], "expected": ["kiosk"]}
+{"id": "q05", "type": "exact", "question": "How many mailboxes received the INC-2291 email?", "relevant": [{"source": "q3_security_report.pdf", "page": 3}], "expected": ["37"]}
+{"id": "q06", "type": "exact", "question": "What is tracked in SEC-4133?", "relevant": [{"source": "q3_security_report.pdf", "page": 2}], "expected": ["MFA"]}
+{"id": "q07", "type": "exact", "question": "What was incident INC-2304?", "relevant": [{"source": "q3_security_report.pdf", "page": 3}], "expected": ["laptop"]}
+{"id": "q08", "type": "exact", "question": "What is the extension of the SOC hotline?", "relevant": [{"source": "security_handbook.pdf", "page": 1}], "expected": ["4400"]}
+{"id": "q09", "type": "exact", "question": "What is VaultKeeper?", "relevant": [{"source": "security_handbook.pdf", "page": 1}], "expected": ["password manager"]}
+{"id": "q10", "type": "exact", "question": "What was the domain halcyon-trusts.com used for?", "relevant": [{"source": "q3_security_report.pdf", "page": 3}], "expected": ["phishing"]}
+{"id": "q11", "type": "exact", "question": "Which device is the KX-9 Edge?", "relevant": [{"source": "q3_security_report.pdf", "page": 2}], "expected": ["VPN"]}
+{"id": "q12", "type": "exact", "question": "What was internal server patch compliance in Q2 2026?", "relevant": [{"source": "q2_security_report.pdf", "page": 1}], "expected": ["91"]}
+{"id": "q13", "type": "exact", "question": "What was the MTTD in Q3 2026?", "relevant": [{"source": "q3_security_report.pdf", "page": 1}], "expected": ["3 hours"]}
+{"id": "q14", "type": "paraphrase", "question": "How fast must critical suppliers fix severe security flaws?", "relevant": [{"source": "vendor_risk_policy.pdf", "page": 2}], "expected": ["14"]}
+{"id": "q15", "type": "paraphrase", "question": "How often are the most important suppliers assessed?", "relevant": [{"source": "vendor_risk_policy.pdf", "page": 3}], "expected": ["quarterly"]}
+{"id": "q16", "type": "paraphrase", "question": "Who can sign off a deviation from the supplier rules, and how long does it last?", "relevant": [{"source": "vendor_risk_policy.pdf", "page": 3}], "expected": ["90 days"]}
+{"id": "q17", "type": "paraphrase", "question": "How quickly does a supplier have to tell us about a data breach?", "relevant": [{"source": "vendor_risk_policy.pdf", "page": 2}], "expected": ["24 hours"]}
+{"id": "q18", "type": "paraphrase", "question": "What happens to a supplier's access when the contract is terminated?", "relevant": [{"source": "vendor_risk_policy.pdf", "page": 3}], "expected": ["one business day"]}
+{"id": "q19", "type": "paraphrase", "question": "What should staff do if they misplace their work computer?", "relevant": [{"source": "security_handbook.pdf", "page": 2}], "expected": ["1 hour"]}
+{"id": "q20", "type": "paraphrase", "question": "Who signed off the money for replacing the remote access system?", "relevant": [{"source": "q3_security_report.pdf", "page": 4}, {"source": "townhall.mp4", "t_range": [40.87, 50.23]}], "expected": ["Priya Natarajan"]}
+{"id": "q21", "type": "paraphrase", "question": "Why were some employees fooled by the credential-stealing campaign?", "relevant": [{"source": "q3_security_report.pdf", "page": 3}], "expected": ["phishing-resistant"]}
+{"id": "q22", "type": "paraphrase", "question": "Which backup provider lacked two-factor login for its administrators?", "relevant": [{"source": "q3_security_report.pdf", "page": 2}], "expected": ["Orbis"]}
+{"id": "q23", "type": "paraphrase", "question": "When will the next quarterly security review take place?", "relevant": [{"source": "q3_security_report.pdf", "page": 4}], "expected": ["13 January 2027"]}
+{"id": "q24", "type": "paraphrase", "question": "In which regions may customer information be kept?", "relevant": [{"source": "vendor_risk_policy.pdf", "page": 3}], "expected": ["European Union"]}
+{"id": "q25", "type": "spoken", "question": "When is the ransomware tabletop exercise?", "relevant": [{"source": "townhall.mp4", "t_range": [50.23, 64.49]}], "expected": ["9 December"]}
+{"id": "q26", "type": "spoken", "question": "By when will every employee receive a hardware security key?", "relevant": [{"source": "townhall.mp4", "t_range": [50.23, 64.49]}, {"source": "q3_security_report.pdf", "page": 4}], "expected": ["March"]}
+{"id": "q27", "type": "spoken", "question": "What was said in the town hall about phishing reports in the third quarter?", "relevant": [{"source": "townhall.mp4", "t_range": [26.55, 40.87]}], "expected": ["doubled"]}
+{"id": "q28", "type": "spoken", "question": "Who opened the security town hall?", "relevant": [{"source": "townhall.mp4", "t_range": [0, 12.09]}], "expected": ["Asha Rao"]}
+{"id": "q29", "type": "spoken", "question": "What did the CISO say in the town hall about the overdue vendor patch?", "relevant": [{"source": "townhall.mp4", "t_range": [12.09, 26.55]}], "expected": ["November"]}
+{"id": "q30", "type": "relational", "question": "Who is responsible for the system affected by KSA-2026-0417?", "relevant": [{"source": "q3_security_report.pdf", "page": 2}, {"source": "q3_security_report.pdf", "page": 4}], "expected": ["Marco Lindqvist"]}
+{"id": "q31", "type": "relational", "question": "Which vendor supplies the system with vulnerability KSA-2026-0417, and who flagged that vendor?", "relevant": [{"source": "q3_security_report.pdf", "page": 2}], "expected": ["Kestrel", "Asha Rao"]}
+{"id": "q32", "type": "relational", "question": "Which tickets is Marco Lindqvist responsible for?", "relevant": [{"source": "q3_security_report.pdf", "page": 4}, {"source": "q2_security_report.pdf", "page": 2}], "expected": ["SEC-4127", "SEC-3981"]}
+{"id": "q33", "type": "relational", "question": "Which meetings or reviews did Asha Rao present?", "relevant": [{"source": "q3_security_report.pdf", "page": 1}, {"source": "q2_security_report.pdf", "page": 1}, {"source": "townhall.mp4", "t_range": [0, 12.09]}], "expected": ["Q3", "Q2"]}
+{"id": "q34", "type": "relational", "question": "Who will re-assess the vendors whose systems have open vulnerabilities?", "relevant": [{"source": "q3_security_report.pdf", "page": 4}], "expected": ["Elena Petrova"]}
+{"id": "q35", "type": "relational", "question": "Which vulnerabilities are tracked in tickets, and in which tickets?", "relevant": [{"source": "q3_security_report.pdf", "page": 2}, {"source": "q2_security_report.pdf", "page": 2}], "expected": ["SEC-4127", "SEC-4133", "SEC-3981"]}
+{"id": "v01", "type": "visual", "question": "a network architecture diagram with a VPN gateway and a firewall", "relevant": [{"source": "network_diagram.png"}]}
+{"id": "v02", "type": "visual", "question": "a bar chart of phishing emails per quarter", "relevant": [{"source": "phishing_chart.png"}, {"source": "townhall.mp4", "t_range": [26.55, 40.87]}]}
+{"id": "v03", "type": "visual", "question": "a pie chart of the security budget", "relevant": [{"source": "budget_pie.png"}, {"source": "townhall.mp4", "t_range": [40.87, 50.23]}]}
+{"id": "v04", "type": "visual", "question": "presentation slide about vendor risk at Kestrel Networks", "relevant": [{"source": "townhall.mp4", "t_range": [12.09, 26.55]}]}
+{"id": "v05", "type": "visual", "question": "title slide of the security town hall presentation", "relevant": [{"source": "townhall.mp4", "t_range": [0, 12.09]}]}
+{"id": "v06", "type": "visual", "question": "slide listing next steps", "relevant": [{"source": "townhall.mp4", "t_range": [50.23, 64.49]}]}
